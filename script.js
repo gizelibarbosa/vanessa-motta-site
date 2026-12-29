@@ -1,4 +1,4 @@
-console.info("[Vanessa Motta] Build carregado: v2026.12.29-v9");
+console.info("[Vanessa Motta] Build carregado: v2026.12.29-v10");
 
 const contactForm = document.getElementById("contactForm");
 contactForm?.addEventListener("submit", (event) => {
