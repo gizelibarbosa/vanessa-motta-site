@@ -1,14 +1,17 @@
-/* BUILD: v2026.12.29-v7 — Hero vanessa-fundo.webp, barra estilo InStudio, projetos, 4 serviços e form underline */
-:root { /* Paleta editorial + tons da logo */
-  --paper: #F7F5F0; /* Off-white claro das seções */
-  --paper-soft: #F2EFE9; /* Faixa de serviços */
-  --ink: #1F1D1B; /* Grafite editorial */
-  --muted: #67635E; /* Cinza quente */
-  --hairline: #B8B3AA; /* Linha inferior do formulário */
-  --capsule-bg: rgba(92, 102, 96, 0.56); /* Cápsula translúcida estilo 2ª imagem */
-  --btn-olive: #545946; /* Botão escuro terroso/verde estilo 5ª imagem */
-  --font-serif: 'Cormorant Garamond', Georgia, serif; /* Tipografia do topo */
-  --font-sans: 'DM Sans', -apple-system, sans-serif; /* Tipografia dos blocos */
+/* BUILD: v2026.12.29-v8 — Vidro/espelho nos botões e menu + enquadramento mobile da Vanessa */
+:root {
+  --paper: #F7F5F0;
+  --paper-soft: #F2EFE9;
+  --ink: #1F1D1B;
+  --muted: #67635E;
+  --hairline: #B8B3AA;
+  --glass-surface: rgba(255, 255, 255, 0.16);
+  --glass-surface-hover: rgba(255, 255, 255, 0.26);
+  --glass-border: rgba(255, 255, 255, 0.42);
+  --glass-shadow: 0 10px 28px rgba(15, 17, 16, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --btn-olive: #545946;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,7 +31,7 @@ a { color: inherit; text-decoration: none; }
 /* HERO COM IMAGEM DE FUNDO */
 .hero-band {
   position: relative;
-  min-height: 78vh;
+  min-height: 82svh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -42,7 +45,7 @@ a { color: inherit; text-decoration: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 32% 18%;
   z-index: 0;
 }
 
@@ -52,53 +55,70 @@ a { color: inherit; text-decoration: none; }
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(28, 25, 22, 0.44) 0%,
-    rgba(28, 25, 22, 0.22) 48%,
-    rgba(28, 25, 22, 0.58) 100%
+    rgba(22, 24, 23, 0.34) 0%,
+    rgba(22, 24, 23, 0.14) 48%,
+    rgba(22, 24, 23, 0.62) 100%
   );
 }
 
-/* TOPO: MARCA | CÁPSULA | INICIAR UM PROJETO */
+/* TOPO: BOTÕES VIDRO + CÁPSULA ESPELHADA */
 .top-bar {
   position: relative;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 
-.brand-serif {
+.glass-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: var(--glass-surface);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
   font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 1.55vw, 1.5rem);
-  font-weight: 400;
-  letter-spacing: 0.04em;
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
   color: #FFFFFF;
   white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.glass-pill-btn:hover {
+  background: var(--glass-surface-hover);
+  transform: translateY(-1px);
 }
 
 .nav-capsule {
   display: flex;
   align-items: center;
-  gap: 28px;
-  padding: 12px 34px;
+  gap: 24px;
+  padding: 10px 28px;
   border-radius: 999px;
-  background: var(--capsule-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: var(--glass-surface);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
 }
 
 .nav-link {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 500;
   letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.92);
+  color: #FFFFFF;
   white-space: nowrap;
   transition: opacity 0.2s ease;
 }
 
-.nav-link:hover { opacity: 0.7; }
+.nav-link:hover { opacity: 0.72; }
 
 /* CONTEÚDO HERO */
 .hero-inner {
@@ -107,14 +127,14 @@ a { color: inherit; text-decoration: none; }
   max-width: 680px;
   color: #FFFFFF;
   margin-top: auto;
-  padding-top: 90px;
+  padding-top: 110px;
 }
 
 .hero-eyebrow {
   font-size: 0.72rem;
   letter-spacing: 0.2em;
   margin-bottom: 10px;
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .hero-title {
@@ -131,7 +151,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 0.98rem;
   max-width: 480px;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.94);
 }
 
 /* FOLHA PRINCIPAL */
@@ -173,7 +193,7 @@ a { color: inherit; text-decoration: none; }
   gap: 10px;
 }
 
-/* PROJETOS (3 COLUNAS) */
+/* PROJETOS */
 .projects-3col {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -230,7 +250,7 @@ a { color: inherit; text-decoration: none; }
 
 .arrow-glyph { font-size: 1rem; color: var(--ink); }
 
-/* SERVIÇOS (4 COLUNAS) */
+/* SERVIÇOS */
 .services-band {
   max-width: none;
   background: var(--paper-soft);
@@ -285,7 +305,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--ink);
 }
 
-/* CONTATO (FORMULÁRIO UNDERLINE) */
+/* CONTATO */
 .inquiry-wrap { max-width: 780px; }
 
 .underline-form {
@@ -362,17 +382,36 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 768px) {
-  .hero-band { padding: 16px 18px 34px; min-height: 70vh; }
-  .top-bar { flex-wrap: wrap; gap: 10px; }
+  .hero-band {
+    padding: 14px 14px 28px;
+    min-height: 86svh;
+  }
+  .hero-bg-photo {
+    object-position: 24% 16%;
+  }
+  .top-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .glass-pill-btn {
+    padding: 8px 13px;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+  }
   .nav-capsule {
     order: 3;
     width: 100%;
     justify-content: space-between;
-    gap: 8px;
-    padding: 10px 16px;
+    gap: 6px;
+    padding: 9px 14px;
   }
-  .nav-link { font-size: 0.68rem; letter-spacing: 0.08em; }
-  .brand-serif { font-size: 1.05rem; }
+  .nav-link {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+  .hero-inner {
+    padding-top: 165px;
+  }
   .section-block { padding: 44px 18px; }
   .section-head-line { flex-wrap: wrap; }
   .services-4col { grid-template-columns: 1fr; gap: 24px; }
