@@ -1,58 +1,55 @@
-<!DOCTYPE html> <!-- Declara documento HTML5 -->
-<html lang="pt-BR"> <!-- Idioma português do Brasil -->
-<head> <!-- Cabeçalho técnico -->
-  <meta charset="UTF-8" /> <!-- Suporte a acentos -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /> <!-- Responsividade -->
-  <title>Vanessa Motta | Design de Interiores</title> <!-- Título da aba -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vanessa Motta | Design de Interiores</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" /> <!-- Conexão Google Fonts -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /> <!-- Conexão arquivos -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300..700&display=swap" rel="stylesheet" /> <!-- Tipografia editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300..700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261229-v7" /> <!-- CSS com quebra de cache -->
-</head> <!-- Fim head -->
-<body data-build="v2026.12.29-v7"> <!-- Versão ativa -->
+  <link rel="stylesheet" href="styles.css?v=20261229-v9" />
+</head>
+<body data-build="v2026.12.29-v9">
 
-  <!-- HERO COM FUNDO vanessa-fundo.webp -->
-  <header id="inicio" class="hero-band"> <!-- Topo principal -->
-    <img src="assets/vanessa-fundo.webp" alt="Ambiente assinado por Vanessa Motta" class="hero-bg-photo" /> <!-- Fundo -->
-    <div class="hero-scrim" aria-hidden="true"></div> <!-- Véu para leitura -->
+  <header id="inicio" class="hero-band">
+    <img src="assets/vanessa-fundo.webp" alt="Vanessa Motta em ambiente assinado" class="hero-bg-photo" />
+    <div class="hero-scrim" aria-hidden="true"></div>
 
-    <!-- BARRA SUPERIOR: VANESSA MOTTA | PÍLULA MENU | INICIAR UM PROJETO -->
-    <nav class="top-bar" aria-label="Navegação Principal">
-  <a href="#inicio" class="glass-pill-btn">VANESSA MOTTA</a>
+    <div class="hero-chrome">
+      <div class="top-actions-row">
+        <a href="#inicio" class="glass-btn">VANESSA MOTTA</a>
+        <a href="#contato" class="glass-btn">INICIAR UM PROJETO</a>
+      </div>
 
-  <div class="nav-capsule" id="navMenu">
-    <a href="#projetos" class="nav-link">PORTFÓLIO</a>
-    <a href="#contato" class="nav-link">CONTATO</a>
-    <a href="#servicos" class="nav-link">SERVIÇOS</a>
-    <a href="#sobre" class="nav-link">SOBRE</a>
-  </div>
+      <nav class="glass-nav-capsule" id="navMenu" aria-label="Navegação Principal">
+        <a href="#projetos" class="glass-nav-link">PORTFÓLIO</a>
+        <a href="#contato" class="glass-nav-link">CONTATO</a>
+        <a href="#servicos" class="glass-nav-link">SERVIÇOS</a>
+        <a href="#sobre" class="glass-nav-link">SOBRE</a>
+      </nav>
+    </div>
 
-  <a href="#contato" class="glass-pill-btn">INICIAR UM PROJETO</a>
-</nav>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">DESIGN DE INTERIORES &amp; ARQUITETURA AUTORAL</p>
+      <h1 class="hero-title">Projetos <em>e</em> Sonhos</h1>
+      <p class="hero-sub">Ambientes sensoriais, funcionais e atemporais — do estudo inicial à execução.</p>
+    </div>
+  </header>
 
-    <!-- CONTEÚDO SOBRE O HERO -->
-    <div class="hero-inner"> <!-- Caixa de texto -->
-      <p class="hero-eyebrow">DESIGN DE INTERIORES &amp; ARQUITETURA AUTORAL</p> <!-- Eyebrow -->
-      <h1 class="hero-title">Projetos <em>e</em> Sonhos</h1> <!-- Manchete -->
-      <p class="hero-sub">Ambientes sensoriais, funcionais e atemporais — do estudo inicial à execução.</p> <!-- Subtítulo -->
-    </div> <!-- Fim hero-inner -->
-  </header> <!-- Fim hero -->
+  <main class="page-sheet">
 
-  <main class="page-sheet"> <!-- Folha editorial clara abaixo do hero -->
+    <section id="projetos" class="section-block">
+      <div class="section-head-line">
+        <span class="micro-heading">PROJETOS EM DESTAQUE</span>
+        <a href="#contato" class="micro-action">VER TODOS OS PROJETOS <span>→</span></a>
+      </div>
 
-    <!-- 1) PROJETOS (ESTILO 3ª IMAGEM) -->
-    <section id="projetos" class="section-block"> <!-- Projetos -->
-      <div class="section-head-line"> <!-- Cabeçalho -->
-        <span class="micro-heading">PROJETOS EM DESTAQUE</span> <!-- Título pequeno -->
-        <a href="#contato" class="micro-action">VER TODOS OS PROJETOS <span>→</span></a> <!-- Ação direita -->
-      </div> <!-- Fim cabeçalho -->
-
-      <div class="projects-3col"> <!-- 3 cards -->
-        <article class="project-tile"> <!-- Card 1 -->
+      <div class="projects-3col">
+        <article class="project-tile">
           <div class="project-media">
-            <img src="assets/curadoria-forma.jpg" alt="Ateliê Mármore e Luz" /> <!-- Foto -->
+            <img src="assets/curadoria-forma.jpg" alt="Ateliê Mármore e Luz" />
           </div>
           <div class="project-meta">
             <div class="project-meta-top">
@@ -64,11 +61,11 @@
               <span class="arrow-glyph">→</span>
             </div>
           </div>
-        </article> <!-- Fim card 1 -->
+        </article>
 
-        <article class="project-tile"> <!-- Card 2 -->
+        <article class="project-tile">
           <div class="project-media">
-            <img src="assets/hero-bg.jpg" alt="Residência Jardim Botânico" /> <!-- Foto -->
+            <img src="assets/hero-bg.jpg" alt="Residência Arcos" />
           </div>
           <div class="project-meta">
             <div class="project-meta-top">
@@ -80,11 +77,11 @@
               <span class="arrow-glyph">→</span>
             </div>
           </div>
-        </article> <!-- Fim card 2 -->
+        </article>
 
-        <article class="project-tile"> <!-- Card 3 -->
+        <article class="project-tile">
           <div class="project-media">
-            <img src="assets/croqui-obra.jpg" alt="Estúdio e Marcenaria" /> <!-- Foto -->
+            <img src="assets/croqui-obra.jpg" alt="Estúdio Sob Medida" />
           </div>
           <div class="project-meta">
             <div class="project-meta-top">
@@ -96,18 +93,17 @@
               <span class="arrow-glyph">→</span>
             </div>
           </div>
-        </article> <!-- Fim card 3 -->
-      </div> <!-- Fim 3col -->
-    </section> <!-- Fim projetos -->
+        </article>
+      </div>
+    </section>
 
-    <!-- 2) SERVIÇOS (LOGO APÓS OS PROJETOS, ESTILO 4ª IMAGEM) -->
-    <section id="servicos" class="section-block services-band"> <!-- Serviços -->
+    <section id="servicos" class="section-block services-band">
       <div class="section-head-line">
         <span class="micro-heading">NOSSOS SERVIÇOS <span class="hairline-dash">—</span></span>
       </div>
 
-      <div class="services-4col"> <!-- 4 colunas com ícones de linha fina -->
-        <article class="service-item"> <!-- 1 -->
+      <div class="services-4col">
+        <article class="service-item">
           <svg class="service-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
             <path d="M8 30V18a10 10 0 0 1 20 0v12H8z" />
             <path d="M18 18v12" />
@@ -115,9 +111,9 @@
           <h3>ARQUITETURA</h3>
           <p>Espaços atemporais moldados por contexto, propósito e detalhe para perdurar no dia a dia.</p>
           <a href="#contato" class="service-link">SAIBA MAIS <span>→</span></a>
-        </article> <!-- Fim 1 -->
+        </article>
 
-        <article class="service-item"> <!-- 2 -->
+        <article class="service-item">
           <svg class="service-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
             <circle cx="18" cy="18" r="10" />
             <path d="M9 18h18M11 23h14M14 27h8" />
@@ -125,9 +121,9 @@
           <h3>DESIGN DE INTERIORES</h3>
           <p>Interiores equilibrados em proporção, luz natural e matéria para elevar o morar.</p>
           <a href="#contato" class="service-link">SAIBA MAIS <span>→</span></a>
-        </article> <!-- Fim 2 -->
+        </article>
 
-        <article class="service-item"> <!-- 3 -->
+        <article class="service-item">
           <svg class="service-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
             <rect x="8" y="8" width="20" height="20" />
             <path d="M8 20h12V8M20 20l8 8" />
@@ -135,31 +131,29 @@
           <h3>PLANEJAMENTO</h3>
           <p>Estudos técnicos, viabilidade e compatibilização executiva para obras seguras.</p>
           <a href="#contato" class="service-link">SAIBA MAIS <span>→</span></a>
-        </article> <!-- Fim 3 -->
+        </article>
 
-        <article class="service-item"> <!-- 4 -->
+        <article class="service-item">
           <svg class="service-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
             <path d="M9 22h14l4 8M13 22V12h11v4H17v6" />
           </svg>
           <h3>MOBILIÁRIO SOB MEDIDA</h3>
           <p>Marcenaria e curadoria de peças desenhadas com precisão para completar o seu projeto.</p>
           <a href="#contato" class="service-link">SAIBA MAIS <span>→</span></a>
-        </article> <!-- Fim 4 -->
-      </div> <!-- Fim 4col -->
-    </section> <!-- Fim serviços -->
+        </article>
+      </div>
+    </section>
 
-    <!-- SOBRE (RESUMO EDITORIAL) -->
-    <section id="sobre" class="section-block about-strip"> <!-- Sobre -->
+    <section id="sobre" class="section-block about-strip">
       <span class="micro-heading">SOBRE VANESSA MOTTA</span>
       <p class="about-statement">
         Cada projeto nasce da escuta atenta, da curadoria de materiais naturais e do rigor técnico em obra — com atendimento direto pelo WhatsApp <strong>(21) 99290-0706</strong>.
       </p>
-    </section> <!-- Fim sobre -->
+    </section>
 
-    <!-- 3) CONTATO / FORMULÁRIO FINAL (ESTILO 5ª IMAGEM) -->
-    <section id="contato" class="section-block inquiry-band"> <!-- Contato -->
+    <section id="contato" class="section-block inquiry-band">
       <div class="inquiry-wrap">
-        <form class="underline-form" id="contactForm"> <!-- Campos com linha inferior -->
+        <form class="underline-form" id="contactForm">
           <div class="underline-field">
             <label for="clientName">NOME</label>
             <input type="text" id="clientName" name="name" required />
@@ -191,14 +185,14 @@
           </button>
         </form>
       </div>
-    </section> <!-- Fim contato -->
+    </section>
 
-    <footer class="sheet-footer"> <!-- Rodapé -->
+    <footer class="sheet-footer">
       <span>VANESSA MOTTA · (21) 99290-0706</span>
-      <span>© 2026 · Build v2026.12.29-v7</span>
-    </footer> <!-- Fim rodapé -->
-  </main> <!-- Fim main -->
+      <span>© 2026 · Build v2026.12.29-v9</span>
+    </footer>
+  </main>
 
-  <script src="script.js?v=20261229-v7"></script> <!-- JS -->
-</body> <!-- Fim body -->
-</html> <!-- Fim html -->
+  <script src="script.js?v=20261229-v9"></script>
+</body>
+</html>

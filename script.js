@@ -1,7 +1,7 @@
-console.info("[Vanessa Motta] Build carregado: v2026.12.29-v7"); // Confirma versão ativa
+console.info("[Vanessa Motta] Build carregado: v2026.12.29-v9");
 
-const contactForm = document.getElementById("contactForm"); // Formulário underline
-contactForm?.addEventListener("submit", (event) => { // Envia dados formatados ao WhatsApp
+const contactForm = document.getElementById("contactForm");
+contactForm?.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const name = document.getElementById("clientName")?.value.trim() || "";
