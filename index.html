@@ -1,169 +1,160 @@
-<!DOCTYPE html> <!-- Declara que o documento usa HTML5 -->
-<html lang="pt-BR"> <!-- Define o idioma principal da página como português do Brasil -->
-<head> <!-- Cabeçalho: configurações, fontes e CSS (não aparece na tela) -->
-  <meta charset="UTF-8" /> <!-- Garante acentos e cedilha corretos -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Essencial para celular e tablet -->
-  <title>Vanessa Motta | Design de Interiores</title> <!-- Título exibido na aba do navegador -->
+<!DOCTYPE html> <!-- Declara o padrão HTML5 -->
+<html lang="pt-BR"> <!-- Define o idioma da página -->
+<head> <!-- Cabeçalho técnico e fontes -->
+  <meta charset="UTF-8" /> <!-- Suporte a acentos e cedilha -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Responsividade em celular/tablet -->
+  <title>Vanessa Motta | Design de Interiores</title> <!-- Título da aba -->
 
-  <!-- Conexões antecipadas para carregar fontes do Google mais rápido -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" /> <!-- Servidor de folhas de fonte -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /> <!-- Servidor de arquivos de fonte -->
-  <!-- Importa fontes serifada e sem serifa para o visual editorial -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /> <!-- Pré-conexão Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /> <!-- Pré-conexão arquivos de fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /> <!-- Tipografia editorial + UI -->
 
-  <link rel="stylesheet" href="styles.css" /> <!-- Liga o arquivo de estilos externo -->
+  <!-- ?v=20261229 ajuda a quebrar cache antigo quando você atualiza o CSS -->
+  <link rel="stylesheet" href="styles.css?v=20261229" /> <!-- Folha de estilos principal -->
 </head>
-<body> <!-- Corpo visível do site -->
+<body data-build="v2026.12.29-bento"> <!-- Marca de versão para conferência rápida no DevTools -->
 
-  <!-- HERO BENTO-GLASS: primeira dobra inspirada na referência -->
-  <header id="inicio" class="hero-wrapper"> <!-- Moldura externa da primeira seção -->
-    <div class="hero-frame"> <!-- Container principal com bordas arredondadas e foto de fundo -->
-      <img
-        src="assets/hero-bg.jpg"
-        alt="Vanessa Motta acompanhando execução de obra de interiores"
-        class="hero-bg-image"
-      /> <!-- Imagem de fundo do hero -->
-      <div class="hero-gradient-overlay"></div> <!-- Camada de gradiente para dar contraste ao texto -->
+  <!-- PRIMEIRA DOBRA (HERO BENTO-GLASS) -->
+  <header id="inicio" class="hero-wrapper"> <!-- Moldura externa -->
+    <div class="hero-frame"> <!-- Quadro arredondado principal -->
+      <img src="assets/hero-bg.jpg" alt="Arquitetura e interiores assinados por Vanessa Motta" class="hero-bg-image" /> <!-- Foto de fundo -->
+      <div class="hero-gradient-overlay"></div> <!-- Gradiente para contraste do texto -->
 
-      <!-- Barra de navegação superior -->
-      <nav class="top-navbar" aria-label="Navegação Principal"> <!-- Menu superior -->
-        <a href="#inicio" class="brand-lockup"> <!-- Marca clicável que volta ao topo -->
-          <div class="brand-medallion"> <!-- Círculo da logo -->
-            <img
-              src="assets/logo-vanessa.jpg"
-              alt="Logo Vanessa Motta"
-              class="brand-logo-img"
-            /> <!-- Logo real da Vanessa Motta -->
+      <!-- BARRA SUPERIOR -->
+      <nav class="top-navbar" aria-label="Navegação Principal"> <!-- Menu no topo -->
+        <a href="#inicio" class="brand-lockup"> <!-- Marca clicável -->
+          <div class="brand-medallion"> <!-- Medalhão circular da logo -->
+            <img src="assets/logo-vanessa.png" alt="Logo Vanessa Motta" class="brand-logo-img" /> <!-- Logo do estúdio -->
           </div>
-          <div class="brand-text"> <!-- Textos da marca -->
-            <span class="brand-name">VANESSA MOTTA</span> <!-- Nome principal -->
-            <span class="brand-sub">DESIGN DE INTERIORES</span> <!-- Subtítulo (oculto no celular) -->
+          <div class="brand-text"> <!-- Nome e subtítulo -->
+            <span class="brand-name">VANESSA MOTTA</span> <!-- Título curto -->
+            <span class="brand-sub">DESIGN DE INTERIORES</span> <!-- Subtítulo (some no mobile) -->
           </div>
         </a>
 
-        <div class="nav-pill-menu" id="navMenu"> <!-- Links centrais (visíveis em telas largas) -->
+        <div class="nav-pill-menu" id="navMenu"> <!-- Links centrais (desktop) -->
           <a href="#inicio" class="nav-pill-link active">Início</a> <!-- Link ativo -->
-          <a href="#projetos" class="nav-pill-link">Projetos</a> <!-- Âncora para portfólio -->
-          <a href="#servicos" class="nav-pill-link">Serviços</a> <!-- Âncora para serviços -->
-          <a href="#sobre" class="nav-pill-link">Sobre</a> <!-- Âncora para sobre -->
-          <a href="#contato" class="nav-pill-link">Contato</a> <!-- Âncora para contato -->
+          <a href="#projetos" class="nav-pill-link">Projetos</a> <!-- Seção portfólio -->
+          <a href="#servicos" class="nav-pill-link">Serviços</a> <!-- Seção serviços -->
+          <a href="#sobre" class="nav-pill-link">Sobre</a> <!-- Seção sobre -->
+          <a href="#contato" class="nav-pill-link">Contato</a> <!-- Seção contato -->
         </div>
 
-        <div class="nav-actions"> <!-- Botões à direita da barra -->
-          <button type="button" class="btn-icon-glass" id="openSearchBtn" aria-label="Buscar projetos"> <!-- Abre modal de busca -->
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <!-- Ícone de lupa -->
-              <circle cx="11" cy="11" r="8"></circle> <!-- Aro da lupa -->
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line> <!-- Cabo da lupa -->
+        <div class="nav-actions"> <!-- Ações à direita -->
+          <button type="button" class="btn-icon-glass" id="openSearchBtn" aria-label="Buscar projetos"> <!-- Botão de busca -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <!-- Ícone lupa -->
+              <circle cx="11" cy="11" r="8"></circle> <!-- Aro -->
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line> <!-- Cabo -->
             </svg>
           </button>
 
-          <button type="button" class="btn-primary-pill" id="openBriefingBtn"> <!-- Botão principal de ação -->
-            <span>Iniciar Projeto</span> <!-- Texto do botão -->
+          <button type="button" class="btn-primary-pill" id="openBriefingBtn"> <!-- CTA principal -->
+            <span>Iniciar Projeto</span> <!-- Texto -->
             <span class="circle-arrow">→</span> <!-- Seta circular -->
           </button>
 
-          <button type="button" class="btn-icon-glass mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu"> <!-- Hambúrguer no celular -->
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <!-- Três linhas do menu -->
-              <line x1="4" y1="7" x2="20" y2="7"></line> <!-- Linha 1 -->
-              <line x1="4" y1="12" x2="20" y2="12"></line> <!-- Linha 2 -->
-              <line x1="4" y1="17" x2="20" y2="17"></line> <!-- Linha 3 -->
+          <button type="button" class="btn-icon-glass mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu"> <!-- Hambúrguer mobile -->
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <!-- 3 linhas -->
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
             </svg>
           </button>
         </div>
       </nav>
 
-      <!-- Menu suspenso para celular -->
+      <!-- MENU DROPDOWN MOBILE -->
       <div class="mobile-dropdown" id="mobileDropdown"> <!-- Alternado pelo script.js -->
-        <a href="#inicio" class="mobile-nav-link">Início</a> <!-- Item mobile -->
-        <a href="#projetos" class="mobile-nav-link">Projetos</a> <!-- Item mobile -->
-        <a href="#servicos" class="mobile-nav-link">Serviços</a> <!-- Item mobile -->
-        <a href="#sobre" class="mobile-nav-link">Sobre</a> <!-- Item mobile -->
-        <a href="#contato" class="mobile-nav-link">Contato</a> <!-- Item mobile -->
+        <a href="#inicio" class="mobile-nav-link">Início</a>
+        <a href="#projetos" class="mobile-nav-link">Projetos</a>
+        <a href="#servicos" class="mobile-nav-link">Serviços</a>
+        <a href="#sobre" class="mobile-nav-link">Sobre</a>
+        <a href="#contato" class="mobile-nav-link">Contato</a>
       </div>
 
-      <!-- Barra lateral flutuante (estilo referência em telas largas) -->
-      <aside class="floating-dock" aria-label="Atalhos Rápidos"> <!-- Dock vertical à esquerda -->
-        <a href="#inicio" class="dock-item active" title="Início"> <!-- Atalho início -->
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <!-- Ícone casa -->
+      <!-- DOCK LATERAL ESQUERDO (INSPIRADO NA REFERÊNCIA) -->
+      <aside class="floating-dock" aria-label="Atalhos Rápidos"> <!-- Barra vertical -->
+        <a href="#inicio" class="dock-item active" title="Início"> <!-- Casa -->
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
           </svg>
         </a>
-        <a href="#projetos" class="dock-item" title="Portfólio"> <!-- Atalho projetos -->
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <!-- Ícone grade -->
+        <a href="#projetos" class="dock-item" title="Portfólio"> <!-- Grade -->
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="3" width="7" height="7"></rect>
             <rect x="14" y="3" width="7" height="7"></rect>
             <rect x="14" y="14" width="7" height="7"></rect>
             <rect x="3" y="14" width="7" height="7"></rect>
           </svg>
         </a>
-        <a href="#servicos" class="dock-item" title="Serviços"> <!-- Atalho camadas -->
+        <a href="#servicos" class="dock-item" title="Serviços"> <!-- Camadas -->
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
             <path d="M2 17l10 5 10-5"></path>
             <path d="M2 12l10 5 10-5"></path>
           </svg>
         </a>
-        <a href="#sobre" class="dock-item" title="Sobre Vanessa Motta"> <!-- Avatar no dock -->
+        <a href="#sobre" class="dock-item" title="Sobre Vanessa Motta"> <!-- Avatar -->
           <img src="assets/curadoria-forma.jpg" alt="Vanessa Motta" class="dock-avatar" />
         </a>
-        <a href="https://wa.me/5521992900706" target="_blank" rel="noopener noreferrer" class="dock-tour-btn" title="Falar no WhatsApp"> <!-- Atalho WhatsApp -->
+        <a href="https://wa.me/5521992900706" target="_blank" rel="noopener noreferrer" class="dock-tour-btn" title="Falar no WhatsApp"> <!-- WhatsApp -->
           <span class="play-dot">▶</span>
           <span>WhatsApp</span>
         </a>
       </aside>
 
-      <!-- Conteúdo central esquerdo do Hero -->
-      <div class="hero-content"> <!-- Bloco de manchete e CTAs -->
-        <p class="hero-kicker">ARQUITETURA DE INTERIORES &nbsp;—&nbsp; CURADORIA &nbsp;—&nbsp; EXECUÇÃO</p> <!-- Linha superior -->
+      <!-- CONTEÚDO CENTRAL ESQUERDO -->
+      <div class="hero-content"> <!-- Manchete e botões -->
+        <p class="hero-kicker">ARQUITETURA &nbsp;—&nbsp; INTERIORES &nbsp;—&nbsp; EXECUÇÃO</p> <!-- Linha superior -->
         <h1 class="hero-headline"> <!-- Título principal -->
-          <span class="hl-large">ESPAÇOS</span> <!-- Palavra grande -->
-          <span class="hl-row"> <!-- Linha combinada -->
-            <span class="hl-small">QUE</span> <!-- Palavra menor -->
-            <span class="hl-large accent">INSPIRAM.</span> <!-- Palavra destacada -->
+          <span class="hl-large">Espaços</span> <!-- Palavra 1 -->
+          <span class="hl-row"> <!-- Linha 2 -->
+            <span class="hl-small">QUE</span> <!-- Conector -->
+            <span class="hl-large accent">INSPIRAM.</span> <!-- Destaque -->
           </span>
         </h1>
-        <p class="hero-description"> <!-- Descrição curta -->
-          Projetos autorais que equilibram materiais naturais, iluminação acolhedora e funcionalidade sob medida para transformar a forma como você vive cada ambiente.
+        <p class="hero-description"> <!-- Resumo -->
+          Projetos autorais que unem materiais naturais, iluminação acolhedora e funcionalidade sob medida para transformar o seu dia a dia.
         </p>
-        <div class="hero-cta-group"> <!-- Botões do hero -->
-          <a href="#projetos" class="btn-solid-slate"> <!-- Botão sólido -->
+        <div class="hero-cta-group"> <!-- Botões de ação -->
+          <a href="#projetos" class="btn-solid-slate">
             <span>Explorar Projetos</span>
             <span>→</span>
           </a>
-          <button type="button" class="btn-ghost-tour" id="openProcessModal"> <!-- Botão secundário -->
+          <button type="button" class="btn-ghost-tour" id="openProcessModal">
             <span class="tour-circle">▶</span>
             <span>Como Trabalho</span>
           </button>
         </div>
       </div>
 
-      <!-- Pilares verticais à direita (como na referência em telas largas) -->
-      <ul class="hero-pillars" aria-label="Pilares do Estúdio"> <!-- Lista de atributos -->
+      <!-- PILARES VERTICAIS À DIREITA -->
+      <ul class="hero-pillars" aria-label="Pilares do Estúdio"> <!-- Lista lateral -->
         <li>AUTORAL</li>
         <li>ATEMPORAL</li>
         <li>FUNCIONAL</li>
         <li>ACOLHEDOR</li>
       </ul>
 
-      <!-- 3 caixas inferiores glassmorphism -->
-      <div class="hero-bento-bottom"> <!-- Grade inferior do hero -->
-        <article class="glass-card featured-card"> <!-- Card 1: carrossel de destaque -->
-          <div class="featured-thumb-wrap"> <!-- Moldura da miniatura -->
-            <img id="featuredImg" src="assets/curadoria-forma.jpg" alt="Ateliê Mármore & Luz" class="featured-thumb" /> <!-- Foto atual -->
-            <span class="featured-badge">DESTAQUE</span> <!-- Etiqueta -->
+      <!-- 3 CARDS INFERIORES (BENTO-GLASS) -->
+      <div class="hero-bento-bottom"> <!-- Grade inferior -->
+        <article class="glass-card featured-card"> <!-- Card 1: projeto em destaque -->
+          <div class="featured-thumb-wrap"> <!-- Foto do destaque -->
+            <img id="featuredImg" src="assets/curadoria-forma.jpg" alt="Ateliê Mármore & Luz" class="featured-thumb" />
+            <span class="featured-badge">DESTAQUE</span>
           </div>
-          <div class="featured-info"> <!-- Textos e controles -->
-            <div class="featured-meta"> <!-- Metadados -->
+          <div class="featured-info"> <!-- Texto + controles -->
+            <div class="featured-meta">
               <span class="meta-label">AMBIENTE ASSINADO</span>
-              <span class="meta-counter" id="featuredCounter">01 / 03</span> <!-- Contador dinâmico -->
+              <span class="meta-counter" id="featuredCounter">01 / 03</span>
             </div>
-            <h2 class="featured-title" id="featuredTitle">Ateliê Mármore &amp; Luz</h2> <!-- Título dinâmico -->
-            <p class="featured-desc" id="featuredDesc"> <!-- Descrição dinâmica -->
+            <h2 class="featured-title" id="featuredTitle">Ateliê Mármore &amp; Luz</h2>
+            <p class="featured-desc" id="featuredDesc">
               Mesa orgânica em mármore natural, marcenaria verde-sálvia e luminária escultural suspensa.
             </p>
-            <div class="featured-controls"> <!-- Link e setas -->
+            <div class="featured-controls">
               <a href="#projetos" class="link-arrow">Ver detalhes →</a>
-              <div class="slider-arrows"> <!-- Botões anterior/próximo -->
+              <div class="slider-arrows">
                 <button type="button" class="arrow-btn" id="prevFeatured" aria-label="Anterior">←</button>
                 <button type="button" class="arrow-btn dark" id="nextFeatured" aria-label="Próximo">→</button>
               </div>
@@ -171,20 +162,20 @@
           </div>
         </article>
 
-        <article class="glass-card metrics-card"> <!-- Card 2: diferenciais -->
-          <div class="metric-item"> <!-- Métrica 1 -->
+        <article class="glass-card metrics-card"> <!-- Card 2: indicadores -->
+          <div class="metric-item">
             <span class="metric-icon">✦</span>
             <strong class="metric-value">100%</strong>
             <span class="metric-label">Projetos Sob Medida</span>
           </div>
-          <div class="metric-divider"></div> <!-- Divisor vertical/horizontal -->
-          <div class="metric-item"> <!-- Métrica 2 -->
+          <div class="metric-divider"></div>
+          <div class="metric-item">
             <span class="metric-icon">◈</span>
             <strong class="metric-value">3D</strong>
             <span class="metric-label">Renderização Realista</span>
           </div>
-          <div class="metric-divider"></div> <!-- Divisor -->
-          <div class="metric-item"> <!-- Métrica 3 -->
+          <div class="metric-divider"></div>
+          <div class="metric-item">
             <span class="metric-icon">❖</span>
             <strong class="metric-value">360°</strong>
             <span class="metric-label">Levantamento &amp; Obra</span>
@@ -192,13 +183,11 @@
         </article>
 
         <article class="glass-card cta-glass-card"> <!-- Card 3: CTA escuro -->
-          <div class="cta-card-top"> <!-- Topo com avatar e seta -->
+          <div class="cta-card-top">
             <img src="assets/croqui-obra.jpg" alt="Croqui técnico e trena digital" class="cta-mini-avatar" />
-            <a href="https://wa.me/5521992900706?text=Ol%C3%A1%20Vanessa!%20Gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20interiores." target="_blank" rel="noopener noreferrer" class="cta-diagonal-btn" aria-label="Iniciar conversa no WhatsApp">
-              ↗
-            </a>
+            <a href="https://wa.me/5521992900706?text=Ol%C3%A1%20Vanessa!%20Gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20interiores." target="_blank" rel="noopener noreferrer" class="cta-diagonal-btn" aria-label="Iniciar conversa no WhatsApp">↗</a>
           </div>
-          <div> <!-- Chamada do card -->
+          <div>
             <h3 class="cta-card-title">Dê Vida à Sua Visão</h3>
             <p class="cta-card-sub">
               Vamos criar um espaço com a sua identidade, do croqui inicial à entrega final.
@@ -209,41 +198,39 @@
     </div>
   </header>
 
-  <!-- SEÇÃO SOBRE MIM -->
-  <section id="sobre" class="section-container"> <!-- Container da seção -->
-    <div class="section-header"> <!-- Cabeçalho -->
+  <!-- SEÇÃO SOBRE -->
+  <section id="sobre" class="section-container">
+    <div class="section-header">
       <span class="section-eyebrow">SOBRE VANESSA MOTTA</span>
       <h2 class="section-title">Sensibilidade estética aliada ao rigor técnico em cada detalhe.</h2>
     </div>
 
-    <div class="about-bento-grid"> <!-- Grade de 3 colunas no desktop -->
-      <article class="about-photo-card"> <!-- Foto 1 -->
-        <img src="assets/curadoria-forma.jpg" alt="Vanessa Motta em ambiente com mesa de mármore orgânica" />
+    <div class="about-bento-grid">
+      <article class="about-photo-card">
+        <img src="assets/curadoria-forma.jpg" alt="Curadoria e forma" />
         <div class="photo-caption-glass">
           <span class="caption-tag">CURADORIA &amp; FORMA</span>
           <h3>Mobiliário orgânico, texturas naturais e luz acolhedora</h3>
         </div>
       </article>
 
-      <article class="about-story-card"> <!-- Texto central -->
-        <p class="story-lead">
-          Acredito que um bom projeto de interiores nasce da escuta atenta e da precisão técnica no canteiro.
-        </p>
+      <article class="about-story-card">
+        <p class="story-lead">Acredito que um bom projeto de interiores nasce da escuta atenta e da precisão técnica no canteiro.</p>
         <p class="story-body">
-          Cada planta, ponto elétrico, paginação de revestimento e escolha de marcenaria é pensada para unir estética atemporal e conforto real no dia a dia. Do levantamento métrico com trena a laser ao acompanhamento presencial da execução, conduzo cada etapa com transparência e cuidado artesanal.
+          Cada planta, ponto elétrico, paginação de revestimento e escolha de marcenaria é pensada para unir estética atemporal e conforto real no dia a dia.
         </p>
-        <div class="story-highlights"> <!-- Selos de destaque -->
+        <div class="story-highlights">
           <div class="highlight-pill">Levantamento Técnico Preciso</div>
           <div class="highlight-pill">Paleta Natural &amp; Atemporal</div>
           <div class="highlight-pill">Acompanhamento de Obra</div>
         </div>
-        <a href="https://wa.me/5521992900706" target="_blank" rel="noopener noreferrer" class="btn-solid-slate"> <!-- CTA WhatsApp -->
+        <a href="https://wa.me/5521992900706" target="_blank" rel="noopener noreferrer" class="btn-solid-slate">
           Agendar Conversa — (21) 99290-0706
         </a>
       </article>
 
-      <article class="about-photo-card"> <!-- Foto 2 -->
-        <img src="assets/croqui-obra.jpg" alt="Croqui de planta baixa e trena digital na obra" />
+      <article class="about-photo-card">
+        <img src="assets/croqui-obra.jpg" alt="Direção de obra" />
         <div class="photo-caption-glass">
           <span class="caption-tag">DIREÇÃO DE OBRA</span>
           <h3>Levantamento métrico rigoroso e compatibilização executiva</h3>
@@ -253,14 +240,13 @@
   </section>
 
   <!-- SEÇÃO PORTFÓLIO -->
-  <section id="projetos" class="section-container"> <!-- Seção de projetos -->
-    <div class="section-header-row"> <!-- Título + filtros -->
+  <section id="projetos" class="section-container">
+    <div class="section-header-row">
       <div>
         <span class="section-eyebrow">PORTFÓLIO SELECIONADO</span>
         <h2 class="section-title">Ambientes Projetados</h2>
       </div>
-
-      <div class="filter-pills" role="tablist" aria-label="Filtrar projetos"> <!-- Botões de filtro -->
+      <div class="filter-pills" role="tablist" aria-label="Filtrar projetos">
         <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
         <button type="button" class="filter-btn" data-filter="residencial">Residencial</button>
         <button type="button" class="filter-btn" data-filter="comercial">Comercial &amp; Estúdio</button>
@@ -268,7 +254,7 @@
       </div>
     </div>
 
-    <div class="projects-grid" id="projectsGrid"> <!-- Grade de cards -->
+    <div class="projects-grid" id="projectsGrid">
       <article class="project-card" data-category="comercial" data-title="Ateliê Mármore & Luz">
         <div class="project-img-box">
           <img src="assets/curadoria-forma.jpg" alt="Ateliê Mármore & Luz" />
@@ -305,25 +291,23 @@
   </section>
 
   <!-- SEÇÃO SERVIÇOS -->
-  <section id="servicos" class="section-container"> <!-- Seção de serviços -->
+  <section id="servicos" class="section-container">
     <div class="section-header">
       <span class="section-eyebrow">COMO POSSO AJUDAR</span>
       <h2 class="section-title">Soluções Completas em Interiores</h2>
     </div>
 
-    <div class="services-grid"> <!-- 3 cards de serviço -->
+    <div class="services-grid">
       <article class="service-card">
         <span class="service-num">01</span>
         <h3>Projeto Completo de Interiores</h3>
         <p>Estudo preliminar, maquete 3D fotorrealista, detalhamento de marcenaria, paginação, elétrica e luminotécnico.</p>
       </article>
-
       <article class="service-card">
         <span class="service-num">02</span>
         <h3>Consultoria Express</h3>
         <p>Direcionamento assertivo de paleta de cores, layout, iluminação e curadoria de mobiliário sem quebra-quebra.</p>
       </article>
-
       <article class="service-card">
         <span class="service-num">03</span>
         <h3>Acompanhamento Técnico de Obra</h3>
@@ -333,29 +317,22 @@
   </section>
 
   <!-- SEÇÃO CONTATO -->
-  <section id="contato" class="section-container"> <!-- Seção de contato -->
-    <div class="contact-bento"> <!-- Bloco dividido em info + formulário -->
+  <section id="contato" class="section-container">
+    <div class="contact-bento">
       <div class="contact-info-side">
         <span class="section-eyebrow">VAMOS CONVERSAR</span>
         <h2 class="section-title">Pronta para transformar o seu ambiente?</h2>
-        <p class="contact-text">
-          Entre em contato diretamente pelo WhatsApp ou envie os detalhes do seu espaço para receber uma proposta personalizada.
-        </p>
-
-        <div class="contact-direct-box"> <!-- Contato direto -->
+        <p class="contact-text">Entre em contato diretamente pelo WhatsApp ou envie os detalhes do seu espaço.</p>
+        <div class="contact-direct-box">
           <div>
             <span class="direct-label">TELEFONE / WHATSAPP</span>
-            <a href="https://wa.me/5521992900706" target="_blank" rel="noopener noreferrer" class="direct-phone">
-              (21) 99290-0706
-            </a>
+            <a href="https://wa.me/5521992900706" target="_blank" rel="noopener noreferrer" class="direct-phone">(21) 99290-0706</a>
           </div>
-          <a href="https://wa.me/5521992900706?text=Ol%C3%A1%20Vanessa!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn-solid-slate">
-            Chamar no WhatsApp ↗
-          </a>
+          <a href="https://wa.me/5521992900706?text=Ol%C3%A1%20Vanessa!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn-solid-slate">Chamar no WhatsApp ↗</a>
         </div>
       </div>
 
-      <form class="contact-form-side" id="contactForm"> <!-- Formulário que monta mensagem para o WhatsApp -->
+      <form class="contact-form-side" id="contactForm">
         <div class="form-group">
           <label for="clientName">Seu Nome</label>
           <input type="text" id="clientName" placeholder="Ex: Mariana Silva" required />
@@ -373,34 +350,27 @@
           <label for="clientMessage">Conte sobre o seu espaço</label>
           <textarea id="clientMessage" rows="3" placeholder="Metragem aproximada, ambientes desejados ou prazo..." required></textarea>
         </div>
-        <button type="submit" class="btn-solid-slate full-width">
-          Enviar Solicitação pelo WhatsApp →
-        </button>
+        <button type="submit" class="btn-solid-slate full-width">Enviar Solicitação pelo WhatsApp →</button>
       </form>
     </div>
   </section>
 
   <!-- RODAPÉ -->
-  <footer class="site-footer"> <!-- Rodapé da página -->
+  <footer class="site-footer">
     <div class="footer-inner">
       <div class="brand-lockup">
         <div class="brand-medallion small">
-          <img
-            src="assets/logo-vanessa.jpg"
-            alt="Logo Vanessa Motta"
-            class="brand-logo-img"
-          />
+          <img src="assets/logo-vanessa.png" alt="Logo Vanessa Motta" class="brand-logo-img" />
         </div>
         <span class="footer-brand-name">VANESSA MOTTA — DESIGN DE INTERIORES</span>
       </div>
-
-      <p class="footer-copy">© 2026 Vanessa Motta. Todos os direitos reservados. Contato: (21) 99290-0706</p>
+      <p class="footer-copy">© 2026 Vanessa Motta · Contato: (21) 99290-0706 · Build v2026.12.29-bento</p> <!-- Confirma visualmente no rodapé qual versão está no ar -->
     </div>
   </footer>
 
-  <!-- Modal de busca rápida -->
-  <div class="modal-backdrop" id="searchModal" aria-hidden="true"> <!-- Fundo escuro do modal -->
-    <div class="modal-glass-box"> <!-- Caixa central do modal -->
+  <!-- MODAL DE BUSCA -->
+  <div class="modal-backdrop" id="searchModal" aria-hidden="true">
+    <div class="modal-glass-box">
       <div class="modal-header">
         <h3>Buscar no Portfólio</h3>
         <button type="button" class="close-modal" data-close="searchModal">✕</button>
@@ -410,6 +380,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script> <!-- Carrega o JavaScript no final para garantir que o DOM existe -->
+  <script src="script.js?v=20261229"></script> <!-- Carrega JS com quebra de cache -->
 </body>
 </html>
