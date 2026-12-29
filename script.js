@@ -1,6 +1,6 @@
-console.info("[Vanessa Motta] Build carregado: v2026.12.29-bento"); // Confirma no Console que o JS novo rodou
+console.info("[Vanessa Motta] Build carregado: v2026.12.29-app-glass"); // Confirma o build no Console
 
-const featuredSlides = [ // Slides do carrossel inferior do hero
+const featuredSlides = [ // Itens do carrossel de destaque
   {
     title: "Ateliê Mármore & Luz",
     desc: "Mesa orgânica em mármore natural, marcenaria verde-sálvia e luminária escultural suspensa.",
@@ -21,14 +21,14 @@ const featuredSlides = [ // Slides do carrossel inferior do hero
   }
 ];
 
-let currentSlide = 0; // Índice atual
+let currentSlide = 0; // Slide ativo
 
 const featuredImg = document.getElementById("featuredImg");
 const featuredTitle = document.getElementById("featuredTitle");
 const featuredDesc = document.getElementById("featuredDesc");
 const featuredCounter = document.getElementById("featuredCounter");
 
-function renderFeaturedSlide(index) { // Atualiza o card de destaque
+function renderFeaturedSlide(index) { // Atualiza card de destaque
   const item = featuredSlides[index];
   if (!item) return;
   featuredImg.src = item.img;
@@ -57,6 +57,14 @@ mobileMenuBtn?.addEventListener("click", () => {
 
 document.querySelectorAll(".mobile-nav-link").forEach((link) => {
   link.addEventListener("click", () => mobileDropdown?.classList.remove("open"));
+});
+
+const dockItems = document.querySelectorAll(".dock-item[data-dock]"); // Atualiza ícone ativo no dock
+dockItems.forEach((item) => {
+  item.addEventListener("click", () => {
+    dockItems.forEach((d) => d.classList.remove("active"));
+    item.classList.add("active");
+  });
 });
 
 const filterButtons = document.querySelectorAll(".filter-btn");

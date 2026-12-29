@@ -1,31 +1,31 @@
-/* BUILD: v2026.12.29-bento — altere este comentário se precisar forçar novo diff no GitHub */
-:root { /* Variáveis de tema (paleta da logo + superfícies glass) */
-  --color-slate: #5C6660; /* Verde-ardósia principal */
-  --color-slate-dark: #3F4742; /* Tom escuro para contraste */
-  --color-sage: #A6A99E; /* Sálvia-taupe claro */
-  --color-linen: #EFECE6; /* Off-white linho */
-  --color-cream: #F6F4EF; /* Creme claro */
-  --color-espresso: #2C221E; /* Texto escuro */
-  --color-text-muted: #5A534E; /* Texto secundário */
+/* BUILD: v2026.12.29-app-glass — dock glass fixo no celular estilo aplicativo */
+:root { /* Variáveis da paleta da logo + vidro */
+  --color-slate: #5C6660; /* Verde-ardósia */
+  --color-slate-dark: #3F4742; /* Ardósia escuro */
+  --color-sage: #A6A99E; /* Sálvia-taupe */
+  --color-linen: #EFECE6; /* Linho claro */
+  --color-cream: #F6F4EF; /* Creme */
+  --color-espresso: #2C221E; /* Café escuro */
+  --color-text-muted: #5A534E; /* Cinza-marrom */
 
   --glass-bg: rgba(246, 244, 239, 0.72); /* Vidro claro */
-  --glass-bg-strong: rgba(246, 244, 239, 0.90); /* Vidro sólido para barras */
-  --glass-dark-bg: rgba(44, 34, 30, 0.88); /* Card escuro da referência */
-  --glass-border: rgba(255, 255, 255, 0.78); /* Contorno translúcido */
-  --glass-shadow: 0 22px 50px rgba(44, 34, 30, 0.16); /* Sombra suave */
+  --glass-bg-strong: rgba(246, 244, 239, 0.90); /* Vidro forte */
+  --glass-dark-bg: rgba(44, 34, 30, 0.88); /* Vidro escuro */
+  --glass-border: rgba(255, 255, 255, 0.78); /* Borda glass */
+  --glass-shadow: 0 22px 50px rgba(44, 34, 30, 0.16); /* Sombra */
 
-  --font-sans: 'DM Sans', 'Plus Jakarta Sans', -apple-system, sans-serif; /* Fonte UI */
-  --font-serif: 'Cormorant Garamond', Georgia, serif; /* Fonte editorial */
+  --font-sans: 'DM Sans', 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
 
-  --radius-xl: 34px; /* Moldura externa */
-  --radius-lg: 24px; /* Cards bento */
-  --radius-pill: 999px; /* Pílulas */
+  --radius-xl: 34px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; } /* Reset base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; } /* Reset */
 html { scroll-behavior: smooth; } /* Rolagem suave */
 
-body { /* Estilo global */
+body { /* Base do site */
   font-family: var(--font-sans);
   background-color: var(--color-linen);
   color: var(--color-espresso);
@@ -34,13 +34,13 @@ body { /* Estilo global */
   -webkit-font-smoothing: antialiased;
 }
 
-img { display: block; max-width: 100%; } /* Imagens responsivas */
-a { color: inherit; text-decoration: none; } /* Links sem sublinhado padrão */
-button { font-family: inherit; cursor: pointer; border: none; background: none; } /* Reset de botão */
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
 
 .hero-wrapper { padding: 18px; max-width: 1440px; margin: 0 auto; } /* Container do hero */
 
-.hero-frame { /* Quadro único da referência */
+.hero-frame { /* Quadro principal */
   position: relative;
   min-height: 820px;
   border-radius: var(--radius-xl);
@@ -54,12 +54,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   border: 1px solid rgba(255, 255, 255, 0.75);
 }
 
-.hero-bg-image { /* Foto de fundo ocupando 100% da primeira dobra */
+.hero-bg-image { /* Foto de fundo */
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 72% 24%; z-index: 0;
 }
 
-.hero-gradient-overlay { /* Gradiente horizontal igual à referência no desktop */
+.hero-gradient-overlay { /* Gradiente desktop */
   position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(
     92deg,
@@ -70,7 +70,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   );
 }
 
-.top-navbar { /* Barra superior em pílula */
+.top-navbar { /* Barra superior */
   position: relative; z-index: 15;
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
   padding: 8px 10px 8px 14px;
@@ -80,7 +80,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   border: 1px solid var(--glass-border);
 }
 
-.brand-lockup { display: flex; align-items: center; gap: 12px; } /* Logo + texto */
+.brand-lockup { display: flex; align-items: center; gap: 12px; }
 .brand-medallion { width: 46px; height: 46px; border-radius: 50%; background: var(--color-slate); border: 2px solid var(--color-sage); overflow: hidden; display: grid; place-items: center; flex-shrink: 0; }
 .brand-medallion.small { width: 38px; height: 38px; }
 .brand-logo-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); }
@@ -104,16 +104,18 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .mobile-nav-link { padding: 11px 16px; border-radius: 14px; font-weight: 600; font-size: 0.95rem; }
 .mobile-nav-link:hover { background: var(--color-slate); color: var(--color-linen); }
 
-.floating-dock { /* Dock vertical à esquerda */
+.floating-dock { /* Dock lateral no desktop */
   position: absolute; left: 26px; top: 50%; transform: translateY(-54%); z-index: 10;
   display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 8px;
-  border-radius: var(--radius-pill); background: var(--glass-bg-strong); backdrop-filter: blur(18px); border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill); background: var(--glass-bg-strong);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--glass-border);
 }
 .dock-item { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; }
 .dock-item.active { background: var(--color-espresso); color: var(--color-linen); }
 .dock-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-sage); }
 .dock-tour-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 6px; border-top: 1px solid rgba(92, 102, 96, 0.25); font-size: 0.62rem; font-weight: 600; }
 .play-dot { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--color-espresso); display: grid; place-items: center; font-size: 0.65rem; }
+.dock-label { display: none; } /* Rótulo aparece apenas na barra de app do celular */
 
 .hero-content { position: relative; z-index: 6; margin-left: 84px; max-width: 600px; padding: 12px 0; }
 .hero-kicker { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em; color: var(--color-slate-dark); margin-bottom: 14px; }
@@ -121,13 +123,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .hl-large { font-size: clamp(2.6rem, 5.2vw, 4.7rem); font-weight: 400; }
 .hl-row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .hl-small { font-size: clamp(1rem, 1.7vw, 1.45rem); font-weight: 500; letter-spacing: 0.08em; color: var(--color-slate-dark); }
-.hl-large.accent { font-family: var(--font-serif); font-style: italic; color: var(--color-slate-dark); } /* Toque editorial da referência */
+.hl-large.accent { font-family: var(--font-serif); font-style: italic; color: var(--color-slate-dark); }
 .hero-description { font-size: 0.98rem; color: var(--color-text-muted); max-width: 460px; margin-bottom: 24px; }
 .hero-cta-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 
 .btn-solid-slate { display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: var(--radius-pill); background: var(--color-espresso); color: var(--color-linen); font-size: 0.88rem; font-weight: 500; }
-.btn-solid-slate:hover { background: var(--color-slate-dark); }
-
 .btn-ghost-tour { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: var(--radius-pill); background: var(--glass-bg-strong); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); font-size: 0.86rem; font-weight: 500; }
 .tour-circle { width: 32px; height: 32px; border-radius: 50%; background: var(--color-linen); display: grid; place-items: center; font-size: 0.7rem; }
 
@@ -212,7 +212,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .form-group input, .form-group select, .form-group textarea { padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(166, 169, 158, 0.75); background: #FFFFFF; font-family: inherit; font-size: 0.92rem; color: var(--color-espresso); }
 .btn-solid-slate.full-width { width: 100%; justify-content: center; }
 
-.site-footer { border-top: 1px solid rgba(166, 169, 158, 0.5); padding: 28px 24px; }
+.site-footer { border-top: 1px solid rgba(166, 169, 158, 0.5); padding: 28px 24px 96px; } /* Espaço extra no mobile para não cobrir o dock */
 .footer-inner { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .footer-brand-name { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; }
 .footer-copy { font-size: 0.82rem; color: var(--color-text-muted); }
@@ -226,28 +226,59 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 @media (max-width: 1120px) { /* Tablet */
   .hero-frame { min-height: 760px; padding: 20px; gap: 26px; }
-  .floating-dock, .hero-pillars { display: none; }
+  .hero-pillars { display: none; }
   .hero-content, .hero-bento-bottom { margin-left: 0; }
   .hero-bento-bottom { grid-template-columns: 1.2fr 1fr; }
   .cta-glass-card { grid-column: 1 / -1; }
   .about-bento-grid, .projects-grid, .services-grid, .contact-bento { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 768px) { /* Celular: mantém a foto de fundo visível e os cards legíveis */
-  .hero-wrapper { padding: 10px; }
-  .hero-frame { min-height: 600px; height: auto; justify-content: flex-start; border-radius: 24px; padding: 16px; gap: 18px; }
-  .top-navbar { border-radius: 22px; padding: 8px 10px; }
+@media (max-width: 768px) { /* Foco no celular: visual de app glassmorphism */
+  .hero-wrapper { padding: 10px 10px 86px; }
+  .hero-frame { min-height: 640px; height: auto; justify-content: flex-start; border-radius: 26px; padding: 14px; gap: 16px; }
+  .top-navbar { border-radius: 22px; padding: 7px 9px; }
   .nav-pill-menu, .brand-sub { display: none; }
-  .mobile-menu-btn { display: grid; }
-  .btn-primary-pill { padding: 5px 5px 5px 14px; font-size: 0.78rem; gap: 8px; }
+  .mobile-menu-btn { display: grid; width: 38px; height: 38px; }
+  .btn-primary-pill { padding: 4px 4px 4px 12px; font-size: 0.76rem; gap: 6px; }
   .circle-arrow { width: 28px; height: 28px; }
-  .hero-gradient-overlay { background: linear-gradient(180deg, rgba(239, 236, 230, 0.92) 0%, rgba(239, 236, 230, 0.76) 55%, rgba(239, 236, 230, 0.45) 100%); }
-  .hero-bento-bottom { grid-template-columns: 1fr; }
-  .featured-card { grid-template-columns: 1fr; }
-  .featured-thumb-wrap { height: 180px; }
-  .metrics-card { flex-direction: column; gap: 14px; }
-  .metric-divider { width: 60%; height: 1px; }
-  .section-container { padding: 52px 18px; }
-  .about-photo-card { min-height: 360px; }
-  .about-story-card, .contact-bento { padding: 24px; }
+  .hero-gradient-overlay { background: linear-gradient(180deg, rgba(239, 236, 230, 0.92) 0%, rgba(239, 236, 230, 0.72) 52%, rgba(44, 34, 30, 0.42) 100%); }
+  .hl-large { font-size: clamp(2.35rem, 11vw, 3.3rem); }
+  .hero-description { font-size: 0.92rem; margin-bottom: 18px; }
+
+  .floating-dock { /* Barra inferior glass fixa estilo aplicativo */
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    top: auto;
+    transform: none;
+    z-index: 90;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 26px;
+    background: rgba(246, 244, 239, 0.86);
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    box-shadow: 0 14px 34px rgba(44, 34, 30, 0.22);
+  }
+  .dock-item { width: auto; height: auto; padding: 6px 10px; border-radius: 18px; display: flex; flex-direction: column; gap: 2px; }
+  .dock-avatar { width: 22px; height: 22px; border-width: 1.5px; }
+  .dock-tour-btn { border-top: none; padding-top: 2px; padding-inline: 8px; gap: 2px; font-size: 0.6rem; }
+  .play-dot { display: none; }
+  .dock-label { display: block; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.02em; }
+
+  .hero-bento-bottom { grid-template-columns: 1fr; gap: 12px; }
+  .glass-card { background: rgba(246, 244, 239, 0.78); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); padding: 14px; }
+  .featured-card { grid-template-columns: 1fr; gap: 12px; }
+  .featured-thumb-wrap { height: 170px; }
+  .metrics-card { flex-direction: row; justify-content: space-between; padding: 14px 10px; }
+  .metric-value { font-size: 1.2rem; }
+  .metric-label { font-size: 0.64rem; max-width: 82px; }
+  .metric-divider { width: 1px; height: 38px; }
+  .cta-glass-card { background: rgba(44, 34, 30, 0.9); }
+
+  .section-container { padding: 48px 14px; }
+  .about-photo-card { min-height: 320px; }
+  .about-story-card, .contact-bento { padding: 20px; }
 }
