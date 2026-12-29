@@ -1,104 +1,101 @@
-const featuredSlides = [ // Lista de ambientes exibidos no carrossel do hero
+console.info("[Vanessa Motta] Build carregado: v2026.12.29-bento"); // Confirma no Console que o JS novo rodou
+
+const featuredSlides = [ // Slides do carrossel inferior do hero
   {
-    title: "Ateliê Mármore & Luz", // Título do slide 1
-    desc: "Mesa orgânica em mármore natural, marcenaria verde-sálvia e luminária escultural suspensa.", // Descrição
-    img: "assets/curadoria-forma.jpg", // Caminho da imagem
-    counter: "01 / 03" // Contador exibido no card
+    title: "Ateliê Mármore & Luz",
+    desc: "Mesa orgânica em mármore natural, marcenaria verde-sálvia e luminária escultural suspensa.",
+    img: "assets/curadoria-forma.jpg",
+    counter: "01 / 03"
   },
   {
-    title: "Execução & Infraestrutura", // Título do slide 2
+    title: "Execução & Infraestrutura",
     desc: "Compatibilização técnica de elétrica, drywall e pontos luminotécnicos com acompanhamento presencial.",
     img: "assets/hero-bg.jpg",
     counter: "02 / 03"
   },
   {
-    title: "Levantamento & Croqui", // Título do slide 3
+    title: "Levantamento & Croqui",
     desc: "Medição a laser e estudo milimétrico de planta baixa para marcenaria sob medida.",
     img: "assets/croqui-obra.jpg",
     counter: "03 / 03"
   }
 ];
 
-let currentSlide = 0; // Índice do slide ativo (começa no 0)
+let currentSlide = 0; // Índice atual
 
-const featuredImg = document.getElementById("featuredImg"); // Elemento <img> do card
-const featuredTitle = document.getElementById("featuredTitle"); // Elemento <h2> do card
-const featuredDesc = document.getElementById("featuredDesc"); // Elemento <p> do card
-const featuredCounter = document.getElementById("featuredCounter"); // Contador 01 / 03
+const featuredImg = document.getElementById("featuredImg");
+const featuredTitle = document.getElementById("featuredTitle");
+const featuredDesc = document.getElementById("featuredDesc");
+const featuredCounter = document.getElementById("featuredCounter");
 
-function renderFeaturedSlide(index) { // Atualiza a tela com o slide escolhido
-  const item = featuredSlides[index]; // Busca o objeto do slide
-  if (!item) return; // Sai com segurança se não existir
-  featuredImg.src = item.img; // Troca a foto
-  featuredImg.alt = item.title; // Atualiza o texto alternativo
-  featuredTitle.textContent = item.title; // Atualiza o título
-  featuredDesc.textContent = item.desc; // Atualiza a descrição
-  featuredCounter.textContent = item.counter; // Atualiza o contador
+function renderFeaturedSlide(index) { // Atualiza o card de destaque
+  const item = featuredSlides[index];
+  if (!item) return;
+  featuredImg.src = item.img;
+  featuredImg.alt = item.title;
+  featuredTitle.textContent = item.title;
+  featuredDesc.textContent = item.desc;
+  featuredCounter.textContent = item.counter;
 }
 
-document.getElementById("prevFeatured")?.addEventListener("click", () => { // Botão anterior
-  currentSlide = (currentSlide - 1 + featuredSlides.length) % featuredSlides.length; // Volta circularmente
-  renderFeaturedSlide(currentSlide); // Re-renderiza
+document.getElementById("prevFeatured")?.addEventListener("click", () => {
+  currentSlide = (currentSlide - 1 + featuredSlides.length) % featuredSlides.length;
+  renderFeaturedSlide(currentSlide);
 });
 
-document.getElementById("nextFeatured")?.addEventListener("click", () => { // Botão próximo
-  currentSlide = (currentSlide + 1) % featuredSlides.length; // Avança circularmente
-  renderFeaturedSlide(currentSlide); // Re-renderiza
+document.getElementById("nextFeatured")?.addEventListener("click", () => {
+  currentSlide = (currentSlide + 1) % featuredSlides.length;
+  renderFeaturedSlide(currentSlide);
 });
 
-const mobileMenuBtn = document.getElementById("mobileMenuBtn"); // Botão hambúrguer
-const mobileDropdown = document.getElementById("mobileDropdown"); // Caixa do menu mobile
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const mobileDropdown = document.getElementById("mobileDropdown");
 
-mobileMenuBtn?.addEventListener("click", () => { // Abre ou fecha o menu no celular
+mobileMenuBtn?.addEventListener("click", () => {
   mobileDropdown?.classList.toggle("open");
 });
 
-document.querySelectorAll(".mobile-nav-link").forEach((link) => { // Fecha ao clicar em um link
-  link.addEventListener("click", () => {
-    mobileDropdown?.classList.remove("open");
-  });
+document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+  link.addEventListener("click", () => mobileDropdown?.classList.remove("open"));
 });
 
-const filterButtons = document.querySelectorAll(".filter-btn"); // Botões de categoria
-const projectCards = document.querySelectorAll(".project-card"); // Cards do portfólio
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
 
-filterButtons.forEach((btn) => { // Associa clique em cada filtro
+filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
-    filterButtons.forEach((b) => b.classList.remove("active")); // Limpa destaque anterior
-    btn.classList.add("active"); // Destaca o botão clicado
-
-    const filter = btn.dataset.filter; // Lê data-filter="..."
-    projectCards.forEach((card) => { // Mostra ou esconde cada card
+    filterButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const filter = btn.dataset.filter;
+    projectCards.forEach((card) => {
       const match = filter === "todos" || card.dataset.category === filter;
       card.style.display = match ? "block" : "none";
     });
   });
 });
 
-const contactForm = document.getElementById("contactForm"); // Formulário de contato
-contactForm?.addEventListener("submit", (e) => { // Intercepta o envio padrão
-  e.preventDefault(); // Evita recarregar a página
-  const name = document.getElementById("clientName").value.trim(); // Nome do cliente
-  const type = document.getElementById("projectType").value; // Tipo escolhido
-  const message = document.getElementById("clientMessage").value.trim(); // Detalhes
-
-  const text = `Olá Vanessa! Meu nome é ${name}. Tenho interesse em *${type}*. Detalhes: ${message}`; // Mensagem pronta
-  const whatsappUrl = `https://wa.me/5521992900706?text=${encodeURIComponent(text)}`; // Monta link codificado
-  window.open(whatsappUrl, "_blank", "noopener,noreferrer"); // Abre o WhatsApp em nova aba
+const contactForm = document.getElementById("contactForm");
+contactForm?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("clientName").value.trim();
+  const type = document.getElementById("projectType").value;
+  const message = document.getElementById("clientMessage").value.trim();
+  const text = `Olá Vanessa! Meu nome é ${name}. Tenho interesse em *${type}*. Detalhes: ${message}`;
+  window.open(`https://wa.me/5521992900706?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
 });
 
-const searchModal = document.getElementById("searchModal"); // Modal de busca
-const openSearchBtn = document.getElementById("openSearchBtn"); // Botão lupa
-const searchInput = document.getElementById("searchInput"); // Campo de digitação
-const searchResults = document.getElementById("searchResults"); // Lista de resultados
+const searchModal = document.getElementById("searchModal");
+const openSearchBtn = document.getElementById("openSearchBtn");
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
 
-openSearchBtn?.addEventListener("click", () => { // Abre o modal
+openSearchBtn?.addEventListener("click", () => {
   searchModal.classList.add("open");
   searchModal.setAttribute("aria-hidden", "false");
   searchInput?.focus();
 });
 
-document.querySelectorAll("[data-close]").forEach((btn) => { // Botões de fechar modal
+document.querySelectorAll("[data-close]").forEach((btn) => {
   btn.addEventListener("click", () => {
     const target = document.getElementById(btn.dataset.close);
     target?.classList.remove("open");
@@ -106,15 +103,14 @@ document.querySelectorAll("[data-close]").forEach((btn) => { // Botões de fecha
   });
 });
 
-searchInput?.addEventListener("input", (e) => { // Filtra conforme digita
+searchInput?.addEventListener("input", (e) => {
   const query = e.target.value.toLowerCase().trim();
-  searchResults.innerHTML = ""; // Limpa resultados antigos
-  if (!query) return; // Não mostra nada se vazio
-
+  searchResults.innerHTML = "";
+  if (!query) return;
   featuredSlides
     .filter((s) => s.title.toLowerCase().includes(query) || s.desc.toLowerCase().includes(query))
     .forEach((match) => {
-      const link = document.createElement("a"); // Cria item clicável
+      const link = document.createElement("a");
       link.href = "#projetos";
       link.style.padding = "10px 14px";
       link.style.borderRadius = "12px";
@@ -125,10 +121,10 @@ searchInput?.addEventListener("input", (e) => { // Filtra conforme digita
     });
 });
 
-document.getElementById("openBriefingBtn")?.addEventListener("click", () => { // Rola até contato
+document.getElementById("openBriefingBtn")?.addEventListener("click", () => {
   document.getElementById("contato")?.scrollIntoView({ behavior: "smooth" });
 });
 
-document.getElementById("openProcessModal")?.addEventListener("click", () => { // Rola até sobre
+document.getElementById("openProcessModal")?.addEventListener("click", () => {
   document.getElementById("sobre")?.scrollIntoView({ behavior: "smooth" });
 });
